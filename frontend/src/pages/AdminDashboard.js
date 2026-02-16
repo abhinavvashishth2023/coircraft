@@ -129,7 +129,7 @@ const AdminDashboard = () => {
         }
       );
 
-      const uploadedImageUrls = response.data.images.map(img => `${BACKEND_URL}${img.image_url}`);
+      const uploadedImageUrls = response.data.images.map(img => img.image_url);
       setFormData(prev => ({
         ...prev,
         images: [...prev.images, ...uploadedImageUrls]
