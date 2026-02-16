@@ -153,11 +153,18 @@ const AdminDashboard = () => {
   const handleSubmitProduct = async (e) => {
     e.preventDefault();
     
+    if (formData.images.length === 0 && !formData.image_url) {
+      toast.error('Please add at least one image');
+      return;
+    }
+    
     try {
       const productData = {
         ...formData,
         price: parseFloat(formData.price),
-        stock: parseInt(formData.stock)
+        stock: parseInt(formData.stock),
+        images: formData.images,
+        image_url: formData.images.length > 0 ? formData.images[0] : formData.image_url
       };
 
       if (editingProduct) {
