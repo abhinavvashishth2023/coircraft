@@ -85,6 +85,7 @@ const AdminDashboard = () => {
       category: '',
       price: '',
       stock: '',
+      images: [],
       image_url: '',
       usage_instructions: ''
     });
@@ -99,10 +100,54 @@ const AdminDashboard = () => {
       category: product.category,
       price: product.price.toString(),
       stock: product.stock.toString(),
-      image_url: product.image_url,
+      images: product.images || [],
+      image_url: product.image_url || '',
       usage_instructions: product.usage_instructions || ''
     });
     setShowProductModal(true);
+  };
+
+  const handleImageUpload = async (e) => {
+    const files = Array.from(e.target.files);
+    if (files.length === 0) return;
+
+    setUploadingImages(true);
+    const formDataUpload = new FormData();
+    files.forEach(file => {
+      formDataUpload.append('files', file);
+    });
+
+    try {
+      const response = await axios.post(
+        `${API}/upload-images`,
+        formDataUpload,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'multipart/form-data'
+          }
+        }
+      );
+
+      const uploadedImageUrls = response.data.images.map(img => `${BACKEND_URL}${img.image_url}`);
+      setFormData(prev => ({
+        ...prev,
+        images: [...prev.images, ...uploadedImageUrls]
+      }));
+      toast.success(`${files.length} image(s) uploaded successfully!`);
+    } catch (error) {
+      toast.error('Failed to upload images');
+      console.error('Error uploading images:', error);
+    } finally {
+      setUploadingImages(false);
+    }
+  };
+
+  const removeImage = (index) => {
+    setFormData(prev => ({
+      ...prev,
+      images: prev.images.filter((_, i) => i !== index)
+    }));
   };
 
   const handleSubmitProduct = async (e) => {
