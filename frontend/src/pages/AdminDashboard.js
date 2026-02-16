@@ -283,7 +283,7 @@ const AdminDashboard = () => {
                       <TableRow key={product.id} data-testid={`product-row-${product.id}`}>
                         <TableCell>
                           <img
-                            src={product.image_url}
+                            src={product.images && product.images.length > 0 ? product.images[0] : product.image_url}
                             alt={product.name}
                             className="w-12 h-12 object-cover rounded"
                           />
