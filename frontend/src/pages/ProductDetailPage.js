@@ -48,6 +48,10 @@ const ProductDetailPage = () => {
     );
   }
 
+  const productImages = product.images && product.images.length > 0 
+    ? product.images 
+    : [product.image_url].filter(Boolean);
+
   return (
     <div className="min-h-screen bg-[#FDFBF7]">
       <Navbar />
