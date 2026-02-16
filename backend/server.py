@@ -205,12 +205,14 @@ async def upload_image(file: UploadFile = File(...), admin: dict = Depends(get_a
     with file_path.open("wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
     
-    image_url = f"/uploads/{unique_filename}"
+    backend_url = os.environ.get('BACKEND_URL', 'http://localhost:8001')
+    image_url = f"{backend_url}/uploads/{unique_filename}"
     return {"image_url": image_url, "filename": unique_filename}
 
 @api_router.post("/upload-images")
 async def upload_multiple_images(files: List[UploadFile] = File(...), admin: dict = Depends(get_admin_user)):
     uploaded_images = []
+    backend_url = os.environ.get('BACKEND_URL', 'http://localhost:8001')
     
     for file in files:
         if not file.content_type.startswith('image/'):
@@ -223,7 +225,7 @@ async def upload_multiple_images(files: List[UploadFile] = File(...), admin: dic
         with file_path.open("wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
         
-        image_url = f"/uploads/{unique_filename}"
+        image_url = f"{backend_url}/uploads/{unique_filename}"
         uploaded_images.append({"image_url": image_url, "filename": unique_filename})
     
     return {"images": uploaded_images}
