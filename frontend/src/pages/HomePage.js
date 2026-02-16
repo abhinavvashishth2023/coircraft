@@ -219,7 +219,7 @@ const HomePage = () => {
               transition={{ duration: 0.8 }}
             >
               <img
-                src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?q=80&w=2000&auto=format&fit=crop"
+                src="https://coirgarden.com/cdn/shop/products/hanging-flower-pots_6d467982-16eb-4bea-af75-0c598d595c7e.jpg?v=1659167622"
                 alt="Artisan hands crafting"
                 className="rounded-2xl shadow-lg"
               />
