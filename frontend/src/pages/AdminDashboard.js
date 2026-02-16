@@ -35,6 +35,7 @@ const AdminDashboard = () => {
   const [orders, setOrders] = useState([]);
   const [showProductModal, setShowProductModal] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
+  const [uploadingImages, setUploadingImages] = useState(false);
   
   const [formData, setFormData] = useState({
     name: '',
@@ -42,6 +43,7 @@ const AdminDashboard = () => {
     category: '',
     price: '',
     stock: '',
+    images: [],
     image_url: '',
     usage_instructions: ''
   });
