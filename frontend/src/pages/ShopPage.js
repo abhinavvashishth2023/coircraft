@@ -100,7 +100,7 @@ const ShopPage = () => {
                 <Link to={`/product/${product.id}`}>
                   <div className="aspect-square overflow-hidden">
                     <img
-                      src={product.image_url}
+                      src={product.images && product.images.length > 0 ? product.images[0] : product.image_url}
                       alt={product.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
