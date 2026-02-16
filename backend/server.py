@@ -192,6 +192,42 @@ async def get_me(current_user: dict = Depends(get_current_user)):
         raise HTTPException(status_code=404, detail="User not found")
     return user
 
+# Image upload routes
+@api_router.post("/upload-image")
+async def upload_image(file: UploadFile = File(...), admin: dict = Depends(get_admin_user)):
+    if not file.content_type.startswith('image/'):
+        raise HTTPException(status_code=400, detail="File must be an image")
+    
+    file_extension = file.filename.split('.')[-1]
+    unique_filename = f"{uuid.uuid4()}.{file_extension}"
+    file_path = UPLOAD_DIR / unique_filename
+    
+    with file_path.open("wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+    
+    image_url = f"/uploads/{unique_filename}"
+    return {"image_url": image_url, "filename": unique_filename}
+
+@api_router.post("/upload-images")
+async def upload_multiple_images(files: List[UploadFile] = File(...), admin: dict = Depends(get_admin_user)):
+    uploaded_images = []
+    
+    for file in files:
+        if not file.content_type.startswith('image/'):
+            continue
+        
+        file_extension = file.filename.split('.')[-1]
+        unique_filename = f"{uuid.uuid4()}.{file_extension}"
+        file_path = UPLOAD_DIR / unique_filename
+        
+        with file_path.open("wb") as buffer:
+            shutil.copyfileobj(file.file, buffer)
+        
+        image_url = f"/uploads/{unique_filename}"
+        uploaded_images.append({"image_url": image_url, "filename": unique_filename})
+    
+    return {"images": uploaded_images}
+
 # Product routes
 @api_router.get("/products", response_model=List[Product])
 async def get_products(category: Optional[str] = None):
