@@ -459,18 +459,68 @@ const AdminDashboard = () => {
               </div>
             </div>
             <div>
-              <Label htmlFor="image_url">Image URL</Label>
+              <Label htmlFor="image_url">Image URL (Optional - if not uploading files)</Label>
               <Input
                 id="image_url"
                 name="image_url"
                 type="url"
                 value={formData.image_url}
                 onChange={handleInputChange}
-                required
                 placeholder="https://example.com/image.jpg"
                 data-testid="product-image-input"
               />
             </div>
+            
+            <div>
+              <Label>Upload Images from Computer</Label>
+              <div className="mt-2">
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={handleImageUpload}
+                  disabled={uploadingImages}
+                  className="block w-full text-sm text-stone-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#E8F5E9] file:text-[#5D4037] hover:file:bg-[#D7CCC8] disabled:opacity-50"
+                  data-testid="product-image-upload"
+                />
+                <p className="text-xs text-stone-500 mt-1">
+                  You can select multiple images. Supported formats: JPG, PNG, WEBP
+                </p>
+              </div>
+            </div>
+
+            {formData.images.length > 0 && (
+              <div>
+                <Label>Uploaded Images ({formData.images.length})</Label>
+                <div className="grid grid-cols-3 gap-3 mt-2">
+                  {formData.images.map((img, index) => (
+                    <div key={index} className="relative group">
+                      <img
+                        src={img}
+                        alt={`Product ${index + 1}`}
+                        className="w-full h-24 object-cover rounded-lg border-2 border-stone-200"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => removeImage(index)}
+                        className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                        data-testid={`remove-image-${index}`}
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                      {index === 0 && (
+                        <span className="absolute bottom-1 left-1 bg-[#4CAF50] text-white text-xs px-2 py-0.5 rounded">
+                          Primary
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                <p className="text-xs text-stone-500 mt-2">
+                  First image will be used as the primary product image
+                </p>
+              </div>
+            )}
             <div>
               <Label htmlFor="usage_instructions">Usage Instructions (Optional)</Label>
               <Textarea
