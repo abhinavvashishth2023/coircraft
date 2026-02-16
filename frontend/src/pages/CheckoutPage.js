@@ -216,7 +216,7 @@ const CheckoutPage = () => {
               {cartProducts.map((product, index) => (
                 <div key={product.id} className="flex gap-4 pb-4 border-b border-stone-200" data-testid={`checkout-item-${index}`}>
                   <img
-                    src={product.image_url}
+                    src={product.images && product.images.length > 0 ? product.images[0] : product.image_url}
                     alt={product.name}
                     className="w-16 h-16 object-cover rounded-lg"
                   />
