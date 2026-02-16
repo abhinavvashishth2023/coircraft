@@ -63,19 +63,43 @@ const ProductDetailPage = () => {
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Product Image */}
+          {/* Product Image Gallery */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            className="bg-white rounded-2xl overflow-hidden shadow-lg"
           >
-            <img
-              src={product.image_url}
-              alt={product.name}
-              className="w-full h-full object-cover"
-              data-testid="product-image"
-            />
+            <div className="bg-white rounded-2xl overflow-hidden shadow-lg">
+              <img
+                src={productImages[selectedImageIndex]}
+                alt={product.name}
+                className="w-full h-[500px] object-cover"
+                data-testid="product-image"
+              />
+            </div>
+            
+            {productImages.length > 1 && (
+              <div className="grid grid-cols-4 gap-3 mt-4">
+                {productImages.map((img, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setSelectedImageIndex(index)}
+                    className={`relative rounded-lg overflow-hidden border-2 transition-all ${
+                      selectedImageIndex === index 
+                        ? 'border-[#4CAF50] ring-2 ring-[#4CAF50]/30' 
+                        : 'border-stone-200 hover:border-stone-300'
+                    }`}
+                    data-testid={`thumbnail-${index}`}
+                  >
+                    <img
+                      src={img}
+                      alt={`${product.name} ${index + 1}`}
+                      className="w-full h-20 object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
           </motion.div>
 
           {/* Product Info */}
