@@ -127,7 +127,7 @@ const CartPage = () => {
                 >
                   <div className="flex gap-4">
                     <img
-                      src={product.image_url}
+                      src={product.images && product.images.length > 0 ? product.images[0] : product.image_url}
                       alt={product.name}
                       className="w-24 h-24 object-cover rounded-lg"
                     />
