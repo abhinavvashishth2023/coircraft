@@ -63,7 +63,8 @@ class Product(BaseModel):
     category: str
     price: float
     stock: int
-    image_url: str
+    images: List[str] = []
+    image_url: Optional[str] = None
     usage_instructions: Optional[str] = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -74,7 +75,8 @@ class ProductCreate(BaseModel):
     category: str
     price: float
     stock: int
-    image_url: str
+    images: List[str] = []
+    image_url: Optional[str] = None
     usage_instructions: Optional[str] = None
 
 class ProductUpdate(BaseModel):
@@ -83,6 +85,7 @@ class ProductUpdate(BaseModel):
     category: Optional[str] = None
     price: Optional[float] = None
     stock: Optional[int] = None
+    images: Optional[List[str]] = None
     image_url: Optional[str] = None
     usage_instructions: Optional[str] = None
 
